@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrestoHQ – Coworking at Nyansa Square, East Legon</title>
+  <meta name="description" content="PrestoHQ is a bright, reliable coworking space at Nyansa Square, East Legon. Fast Wi-Fi, power backup, meeting rooms, and great coffee. Book a desk or room today." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #f9f9f9;
+      --muted: #555;
+      --text: #0b0b0b;
+      --line: #dcdcdc;
+      --brand: #0066cc; /* Presto blue */
+      --brand-dark: #0052a3;
+      --ok: #19c37d;
+      --err: #ff5a5a;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, Noto Sans;
+      background: var(--bg); color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-badge { width: 36px; height: 36px; border-radius: 12px; background: var(--brand); color: #fff; display:flex; align-items:center; justify-content:center; font-weight: 900; }
+    .nav ul { list-style: none; display: none; gap: 18px; padding: 0; margin: 0; color: var(--muted); }
+    .cta { display: none; }
+    @media (min-width: 768px) { .nav ul { display: flex; } .cta { display: inline-block; } }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 12px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--text); }
+    .btn-brand { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn-brand:hover { background: var(--brand-dark); }
+
+    .hero { padding: 64px 0; }
+    @media (min-width: 768px) { .hero { padding: 96px 0; } }
+    .grid { display: grid; gap: 24px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1.2fr 1fr; } }
+    .headline { font-size: 40px; line-height: 1.1; font-weight: 900; }
+    @media (min-width: 768px) { .headline { font-size: 64px; } }
+    .muted { color: var(--muted); }
+    .hero-card { border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center; background: var(--card); }
+
+    section { padding: 56px 0; }
+    h2 { font-size: 32px; margin: 0 0 6px; }
+    .card { border: 1px solid var(--line); background: var(--card); border-radius: 20px; padding: 20px; }
+
+    .amenities { display: grid; gap: 12px; }
+    @media (min-width: 900px) { .amenities { grid-template-columns: repeat(3, 1fr); } }
+
+    .pricing { display: grid; gap: 18px; }
+    @media (min-width: 900px) { .pricing { grid-template-columns: repeat(3, 1fr); } }
+    .price-top { display: flex; align-items: baseline; justify-content: space-between; }
+    .price { color: var(--brand); font-weight: 800; font-size: 22px; }
+    .list { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+
+    .map { width: 100%; height: 360px; border: 0; border-radius: 18px; }
+
+    form label { display:block; font-size:14px; color: var(--muted); margin: 0 0 6px; }
+    .field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+    .grid-form { display:grid; gap: 14px; }
+    @media (min-width: 768px) { .grid-form { grid-template-columns: 1fr 1fr; } }
+    .grid-span-2 { grid-column: 1 / -1; }
+    .help { font-size: 12px; color: var(--muted); }
+    .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 14px; display:none; }
+    .alert.ok { background: rgba(25,195,125,0.12); color: #0b7a4e; border: 1px solid rgba(25,195,125,0.3); }
+    .alert.err { background: rgba(255,90,90,0.12); color: #a33; border: 1px solid rgba(255,90,90,0.3); }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); background: #f5f5f5; }
+    .foot-grid { display:grid; gap: 18px; }
+    @media (min-width: 900px) { .foot-grid { grid-template-columns: repeat(3,1fr); } }
+    .small { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-badge">P</div>
+        <span>PrestoHQ</span>
+      </div>
+      <ul>
+        <li><a href="#amenities" class="muted">Amenities</a></li>
+        <li><a href="#pricing" class="muted">Pricing</a></li>
+        <li><a href="#location" class="muted">Location</a></li>
+        <li><a href="#book" class="muted">Book</a></li>
+      </ul>
+      <a href="#book" class="btn btn-brand cta">Book a Desk</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container grid grid-2">
+      <div>
+        <h1 class="headline">Work smarter at <span style="color:var(--brand)">PrestoHQ</span></h1>
+        <p class="muted" style="font-size:18px; margin-top:14px;">
+          A bright, reliable coworking space at <strong>Nyansa Square, East Legon</strong> — fast Wi‑Fi, power backup, great coffee, and rooms for focus or collaboration.
+        </p>
+        <div style="margin-top:22px; display:flex; gap:10px; flex-wrap: wrap;">
+          <a href="#book" class="btn btn-brand">Book now</a>
+          <a href="#amenities" class="btn">See amenities</a>
+        </div>
+        <div class="small" style="margin-top:12px;">
+          Open Mon–Sat • 8:00am – 9:00pm • Call/WhatsApp: <a href="tel:+233550000000">+233 (0) 55 000 0000</a>
+        </div>
+      </div>
+      <div>
+        <div class="hero-card">
+          <p style="font-size:22px; font-weight:700;">Nyansa Square • East Legon</p>
+          <p class="muted" style="margin-top:8px;">Flexible desks • Meeting rooms • Private pods • Generator backup • Air‑conditioned</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amenities -->
+  <section id="amenities">
+    <div class="container">
+      <h2>Amenities</h2>
+      <p class="muted">Everything you need to do your best work.</p>
+      <div class="amenities" style="margin-top:18px;">
+        <div class="card"><div style="font-weight:700;">Fast Wi‑Fi</div><div class="muted">Enterprise fibre with guest network.</div></div>
+        <div class="card"><div style="font-weight:700;">Power Backup</div><div class="muted">Generator + inverter for no‑downtime days.</div></div>
+        <div class="card"><div style="font-weight:700;">Meeting Rooms</div><div class="muted">Bookable spaces for 4–8 people.</div></div>
+        <div class="card"><div style="font-weight:700;">Phone Booths</div><div class="muted">Private pods for calls and focus.</div></div>
+        <div class="card"><div style="font-weight:700;">Great Coffee & Tea</div><div class="muted">Unlimited refills, chilled water.</div></div>
+        <div class="card"><div style="font-weight:700;">Parking & Security</div><div class="muted">On‑site parking, CCTV, secure entry.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing">
+    <div class="container">
+      <h2>Simple Pricing</h2>
+      <p class="muted">Launch offer — reserve your seat now.</p>
+      <div class="pricing" style="margin-top:18px;">
+        <div class="card">
+          <div class="price-top"><h3>Day Pass</h3><div class="price">GH₵ 120</div></div>
+          <ul class="list">
+            <li>8am–9pm access</li>
+            <li>Hot desk</li>
+            <li>Fast Wi‑Fi</li>
+          </ul>
+          <a href="#book" class="btn btn-brand" style="margin-top:14px; width:100%; text-align:center;">Book now</a>
+        </div>
+        <div class="card">
+          <div class="price-top"><h3>Week</h3><div class="price">GH₵ 550</div></div>
+          <ul class="list">
+            <li>Mon–Sat access</li>
+            <li>Dedicated desk</li>
+            <li>Meeting room credits</li>
+          </ul>
+          <a href="#book" class="btn btn-brand" style="margin-top:14px; width:100%; text-align:center;">Book now</a>
+        </div>
+        <div class="card">
+          <div class="price-top"><h3>Month</h3><div class="price">GH₵ 1,800</div></div>
+          <ul class="list">
+            <li>24/6 access</li>
+            <li>Locker</li>
+            <li>10 hrs meeting rooms</li>
+          </ul>
+          <a href="#book" class="btn btn-brand" style="margin-top:14px; width:100%; text-align:center;">Book now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section id="location">
+    <div class="container">
+      <h2>Find Us</h2>
+      <p class="muted">Nyansa Square, East Legon, Accra • <a class="muted" style="text-decoration: underline;" href="https://www.google.com/maps?q=Nyansa+Square,+East+Legon" target="_blank" rel="noreferrer">Open in Google Maps</a></p>
+      <div class="map-wrap" style="margin-top:16px;">
+        <iframe class="map" title="Map to Nyansa Square, East Legon" src="https://www.google.com/maps?q=Nyansa+Square,+East+Legon&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form -->
+  <section id="book">
+    <div class="container">
+      <div class="card">
+        <h2>Book Your Space</h2>
+        <p class="muted">Fill this out and we’ll confirm your booking by call or WhatsApp.</p>
+        <form id="bookingForm" class="grid-form" autocomplete="on" novalidate>
+          <div>
+            <label for="name">Full Name *</label>
+            <input id="name" name="name" type="text" class="field" placeholder="e.g., Nana Kweku Adumatta" required />
+          </div>
+          <div>
+            <label for="phone">Phone Number *</label>
+            <input id="phone" name="phone" type="tel" class="field" placeholder="e.g., +233 55 123 4567" required />
+          </div>
+          <div>
+            <label for="start">Start Date *</label>
+            <input id="start" name="start" type="date" class="field" required />
+          </div>
+          <div>
+            <label for="end">End Date *</label>
+            <input id="end" name="end" type="date" class="field" required />
+          </div>
+          <div class="grid-span-2">
+            <label for="notes">Additional Comments</label>
+            <textarea id="notes" name="notes" class="field" rows="4" placeholder="Tell us any specifics: team size, room preference, special requests, etc."></textarea>
+          </div>
+          <div class="grid-span-2" style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap: wrap;">
+            <span class="help">By submitting, you consent to be contacted about your booking. Your data is kept private and not sold.</span>
+            <button type="submit" class="btn btn-brand">Submit Booking Request</button>
+          </div>
+          <div id="okMsg" class="alert ok">Thank you! Your booking request has been received. We’ll reach out shortly.</div>
+          <div id="errMsg" class="alert err">Please fill in your name, phone number, and booking dates.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="padding: 28px 0;">
+      <div class="foot-grid">
+        <div>
+          <div style="font-weight:700; color:#ddd;">PrestoHQ</div>
+          <p class="muted">Coworking at Nyansa Square, East Legon, Accra.</p>
+        </div>
+        <div>
+          <div style="font-weight:700; color:#ddd;">Contact</div>
+          <p class="muted">WhatsApp/Call: <a href="tel:+233550000000">+233 (0) 55 000 0000</a><br/>Email: <a href="mailto:hello@prestohq.africa">hello@prestohq.africa</a></p>
+        </div>
+        <div>
+          <div style="font-weight:700; color:#ddd;">Quick Links</div>
+          <p class="muted"><a href="#pricing">Pricing</a> • <a href="#book">Book a Desk</a> • <a href="https://www.google.com/maps?q=Nyansa+Square,+East+Legon" target="_blank" rel="noreferrer">Google Maps</a></p>
+        </div>
+      </div>
+      <div class="small" style="margin-top:12px;">© <span id="yy"></span> PrestoHQ. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer year
+    document.getElementById('yy').textContent = new Date().getFullYear();
+
+    // Basic form handling (no backend yet)
+    const form = document.getElementById('bookingForm');
+    const okMsg = document.getElementById('okMsg');
+    const errMsg = document.getElementById('errMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      errMsg.style.display = 'none';
+      okMsg.style.display = 'none';
+
+      const data = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        start: form.start.value,
+        end: form.end.value,
+        notes: form.notes.value.trim(),
+        createdAt: new Date().toISOString()
+      };
+
+      // Basic validation
+      if (!data.name || !data.phone || !data.start || !data.end) {
+        errMsg.style.display = 'block';
+        return;
+      }
+
+      // Save locally (placeholder). Replace with a real POST when backend is ready.
+      try {
+        const bookings = JSON.parse(localStorage.getItem('prestoBookings') || '[]');
+        bookings.push(data);
+        localStorage.setItem('prestoBookings', JSON.stringify(bookings));
+      } catch (e) { /* ignore storage errors */ }
+
+      // Success UI
+      okMsg.style.display = 'block';
+      form.reset();
+
+      // Optional: open WhatsApp with prefilled message (replace number with your official line)
+      // const msg = encodeURIComponent(`PrestoHQ Booking Request\nName: ${data.name}\nPhone: ${data.phone}\nDates: ${data.start} to ${data.end}\nNotes: ${data.notes || '-'} `);
+      // window.open(`https://wa.me/233550000000?text=${msg}`, '_blank');
+
+      // Optional: POST to your API
+      // fetch('/api/bookings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+
+      // Optional: send via Formspree (replace with your endpoint)
+      // fetch('https://formspree.io/f/XXXXXXXX', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+    });
+  </script>
+</body>
+</html>

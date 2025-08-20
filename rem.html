@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrestoHQ – Coworking at Nyansa Square, East Legon</title>
+  <meta name="description" content="PrestoHQ is a bright, reliable coworking space at Nyansa Square, East Legon. Fast Wi-Fi, power backup, meeting rooms, and great coffee. Book a desk or room today." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --card: #f9f9f9;
+      --muted: #555;
+      --text: #0b0b0b;
+      --line: #dcdcdc;
+      --brand: #0066cc; /* Presto blue */
+      --brand-dark: #0052a3;
+      --ok: #19c37d;
+      --err: #ff5a5a;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, Noto Sans;
+      background: var(--bg); color: var(--text);
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    header { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px); background: rgba(255,255,255,0.85); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-badge { width: 36px; height: 36px; border-radius: 12px; background: var(--brand); color: #fff; display:flex; align-items:center; justify-content:center; font-weight: 900; }
+    .nav ul { list-style: none; display: none; gap: 18px; padding: 0; margin: 0; color: var(--muted); }
+    .cta { display: none; }
+    @media (min-width: 768px) { .nav ul { display: flex; } .cta { display: inline-block; } }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 12px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--text); }
+    .btn-brand { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn-brand:hover { background: var(--brand-dark); }
+
+    .hero { padding: 64px 0; }
+    @media (min-width: 768px) { .hero { padding: 96px 0; } }
+    .grid { display: grid; gap: 24px; }
+    @media (min-width: 900px) { .grid-2 { grid-template-columns: 1.2fr 1fr; } }
+    .headline { font-size: 40px; line-height: 1.1; font-weight: 900; }
+    @media (min-width: 768px) { .headline { font-size: 64px; } }
+    .muted { color: var(--muted); }
+    .hero-card { border: 1px solid var(--line); border-radius: 24px; padding: 32px; text-align: center; background: var(--card); }
+
+    section { padding: 56px 0; }
+    h2 { font-size: 32px; margin: 0 0 6px; }
+    .card { border: 1px solid var(--line); background: var(--card); border-radius: 20px; padding: 20px; }
+
+    .amenities { display: grid; gap: 12px; }
+    @media (min-width: 900px) { .amenities { grid-template-columns: repeat(3, 1fr); } }
+
+    .pricing { display: grid; gap: 18px; }
+    @media (min-width: 900px) { .pricing { grid-template-columns: repeat(3, 1fr); } }
+    .price-top { display: flex; align-items: baseline; justify-content: space-between; }
+    .price { color: var(--brand); font-weight: 800; font-size: 22px; }
+    .list { margin: 14px 0 0; padding-left: 20px; color: var(--muted); }
+
+    .map { width: 100%; height: 360px; border: 0; border-radius: 18px; }
+
+    form label { display:block; font-size:14px; color: var(--muted); margin: 0 0 6px; }
+    .field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--text); }
+    .grid-form { display:grid; gap: 14px; }
+    @media (min-width: 768px) { .grid-form { grid-template-columns: 1fr 1fr; } }
+    .grid-span-2 { grid-column: 1 / -1; }
+    .help { font-size: 12px; color: var(--muted); }
+    .alert { padding: 12px 14px; border-radius: 12px; margin-top: 12px; font-size: 14px; display:none; }
+    .alert.ok { background: rgba(25,195,125,0.12); color: #0b7a4e; border: 1px solid rgba(25,195,125,0.3); }
+    .alert.err { background: rgba(255,90,90,0.12); color: #a33; border: 1px solid rgba(255,90,90,0.3); }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); background: #f5f5f5; }
+    .foot-grid { display:grid; gap: 18px; }
+    @media (min-width: 900px) { .foot-grid { grid-template-columns: repeat(3,1fr); } }
+    .small { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <!-- content stays the same as before, only colors updated -->
+</body>
+</html>
